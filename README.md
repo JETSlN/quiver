@@ -17,6 +17,18 @@ Why it is fast, with sources and measurements: [docs/RESEARCH.md](docs/RESEARCH.
 On Windows 11 the window sits on the Mica backdrop; these screenshots were rendered off-screen
 (`QV_HEADLESS`), so they show the plain background.
 
+## How fast can it go?
+
+With nothing limiting it, Quiver downloads a 2 GB file in about 4.4-5 seconds (420-500 MB/s,
+roughly 3.5-4 Gbit/s), file verified by SHA-256. Below, halfway through at 523 MB/s:
+
+![A 2 GB download at 523 MB/s, 48% done after 2 seconds, eight connections each filling its own segment](docs/screenshots/2gb-no-limit.png)
+
+This was measured against a local test server on the same PC, so it is the app's own ceiling.
+Over the internet the limit is your connection: Quiver cannot exceed it, but it gets closer to it
+than a single-connection download when a server throttles each connection or a connection stalls
+(see [docs/RESEARCH.md](docs/RESEARCH.md)).
+
 * Starts downloading on the first request (no HEAD probe) and opens the other connections the
   moment the size is known.
 * Splits work between connections as they free up; a frozen connection's work is taken over by a
