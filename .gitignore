@@ -1,0 +1,4 @@
+build/
+*.qvpart
+*.qvpart.state
+__pycache__/
