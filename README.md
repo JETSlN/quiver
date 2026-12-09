@@ -5,6 +5,18 @@ a native desktop app and a command-line tool. Browser integration is next.
 
 Why it is fast, with sources and measurements: [docs/RESEARCH.md](docs/RESEARCH.md).
 
+![Quiver in dark mode: three downloads running or paused, the selected one showing its segment map and a speed graph where the connection count is tuned from 8 up to 12](docs/screenshots/dark.png)
+
+<details>
+<summary>Light mode</summary>
+
+![Quiver in light mode with the same downloads](docs/screenshots/light.png)
+
+</details>
+
+On Windows 11 the window sits on the Mica backdrop; these screenshots were rendered off-screen
+(`QV_HEADLESS`), so they show the plain background.
+
 * Starts downloading on the first request (no HEAD probe) and opens the other connections the
   moment the size is known.
 * Splits work between connections as they free up; a frozen connection's work is taken over by a
@@ -65,4 +77,4 @@ Environment switches for diagnostics: `QV_LOG=path` (trace), `QV_SPLIT=static|ha
 (split strategy), `QV_HOSTS=path` (per-host history file), `QV_EXPERIMENT=notfo,nofs,notakeover,nohedge,nomarlin`
 (turn single techniques off). For the app: `QV_HOME=dir` (use another data folder) and
 `QV_HEADLESS=dir` (never show a window; render the interface to `dir\latest.png` every second,
-for automated testing).
+for automated testing), `QV_THEME=dark|light` (ignore the Windows theme).

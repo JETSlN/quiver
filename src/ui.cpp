@@ -57,6 +57,8 @@ static bool system_dark() {
 
 static void load_theme() {
     bool d = system_dark();
+    wchar_t force[16];
+    if (GetEnvironmentVariableW(L"QV_THEME", force, 16)) d = !wcscmp(force, L"dark");  // screenshots and tests
     T.dark = d;
     if (d) {
         T.bg = C(0x202020); T.card = C(0xFFFFFF, .052f); T.cardHover = C(0xFFFFFF, .085f); T.cardSel = C(0xFFFFFF, .115f);
