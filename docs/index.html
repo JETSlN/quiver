@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiver · Open-source download manager for Windows</title>
+  <meta name="description" content="Pause, resume and watch each connection work. Get the free native Windows x64 desktop app and command-line tool.">
+  <meta property="og:title" content="Quiver · Windows download manager">
+  <meta property="og:description" content="Watch downloads in real time, recover interrupted transfers and use the same engine from the command line.">
+  <meta property="og:image" content="https://woodenbowl000.github.io/quiver/screenshots/dark.png">
+  <link rel="icon" href="quiver.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="quiver.svg" width="35" height="35" alt="">Quiver</a>
+    <nav aria-label="Main"><a href="#demo">Demo</a><a href="#start">Quick start</a><a href="https://github.com/Woodenbowl000/quiver">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">Windows x64 &nbsp; / &nbsp; MIT license</p>
+        <h1 id="headline">Pick up where<br>you <em>left off.</em></h1>
+        <p class="intro">Quiver splits a download across connections and takes over stalled segments. Pause a file, close the app and resume when you’re ready.</p>
+        <a class="download" href="https://github.com/Woodenbowl000/quiver/releases/download/v0.2.0/Quiver-0.2.0-windows-x64.zip">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download for Windows
+        </a>
+        <p class="meta">v0.2.0 · Unsigned ZIP · <a href="https://github.com/Woodenbowl000/quiver/releases/tag/v0.2.0">Notes &amp; SHA-256</a></p>
+      </div>
+      <figure>
+        <img class="app" src="screenshots/dark.png" alt="Quiver tracking two downloads, with a color-coded segment map and a speed graph" width="1300" height="875">
+        <figcaption><span>Live connection map</span><a href="screenshots/light.png">View light theme ↗</a></figcaption>
+      </figure>
+    </section>
+    <section id="demo">
+      <p class="eyebrow">Inside a transfer</p>
+      <h2>Watch Quiver pause and resume</h2>
+      <p>A 120 MB transfer from a local test server, recorded in 17 seconds. Each color tracks a connection. The finished file matched the original.</p>
+      <video controls playsinline preload="metadata" width="1280" height="720" aria-label="A local download pauses at 28 percent, resumes and reaches 100 percent">
+        <source src="quiver-demo.mp4" type="video/mp4">
+        <a href="quiver-demo.mp4">Download the silent demo</a>
+      </video>
+      <p class="meta">Internet speeds depend on your network and the server. <a href="https://github.com/Woodenbowl000/quiver/blob/main/docs/RESEARCH.md">Read the benchmarks ↗</a></p>
+    </section>
+    <section id="start">
+      <p class="eyebrow">Quick start</p>
+      <h2>From ZIP to first download</h2>
+      <ol>
+        <li><strong>Extract the ZIP.</strong> Open <code>quiver.exe</code> for the desktop app or run <code>quiver-cli.exe</code> from PowerShell. Windows may show an unknown publisher warning.</li>
+        <li><strong>Paste a direct file URL.</strong> Press <kbd>Enter</kbd> to start. While running, Quiver also detects file links copied to the clipboard and puts them in the link box.</li>
+        <li><strong>Select a transfer.</strong> Press <kbd>Space</kbd> to pause or resume, or <kbd>Ctrl</kbd> + <kbd>O</kbd> to open its folder. Resuming requires server support.</li>
+      </ol>
+      <p>Quiver stores history locally. Remove private links from screenshots and bug reports.</p>
+    </section>
+  </main>
+  <footer><a class="brand" href="./"><img src="quiver.svg" width="27" height="27" alt="">Quiver</a>
+    <nav aria-label="Project"><a href="https://github.com/Woodenbowl000/quiver/issues">Report a bug</a><a href="https://github.com/Woodenbowl000/quiver/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/Woodenbowl000/quiver/blob/main/LICENSE">MIT</a></nav>
+  </footer>
+</body>
+</html>

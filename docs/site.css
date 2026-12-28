@@ -1,0 +1,53 @@
+* { box-sizing: border-box }
+html { color-scheme: dark; background: #0a101a; color: #f1f6ff; font: 17px/1.6 "Segoe UI", system-ui, sans-serif }
+body { margin: auto; width: min(1200px, 90%) }
+header, footer, nav, .brand, figcaption, .download { display: flex; align-items: center }
+header, footer, figcaption { justify-content: space-between }
+header, footer { padding: 26px 0 }
+header, section { border-bottom: 1px solid #263447 }
+nav { gap: clamp(12px, 3vw, 38px); font-size: .92rem }
+a { color: #87d6ff; text-underline-offset: 4px }
+a:hover { color: white }
+.brand, nav a, .download { text-decoration: none; color: #eaf3ff }
+nav a:hover { text-decoration: underline; color: #87d6ff }
+.brand { gap: 10px; font-size: 1.45rem; letter-spacing: -.04em; font-weight: 700 }
+section { padding: clamp(56px, 7vw, 98px) 0 }
+.hero { display: grid; grid-template-columns: 42fr 58fr; gap: 4%; align-items: center }
+.eyebrow { font: 600 .78rem/1.5 Consolas, monospace; letter-spacing: .12em; color: #81d5ff; text-transform: uppercase; margin: 0 0 18px }
+h1, h2 { margin: 0; letter-spacing: -.055em; line-height: 1.06 }
+h1 { font-size: clamp(42px, 5.15vw, 71px) }
+em { font-style: normal; color: #75d0ff }
+p, ol { color: #b6c6db; max-width: 66ch }
+.intro { font-size: 1.09rem; margin: 24px 0 30px; max-width: 38ch }
+.download { width: fit-content; gap: 12px; padding: 15px 25px; background: #73ccff; color: #051629; font-weight: 700; border-radius: 9px }
+.download:hover { color: #051629; background: #a1e0ff }
+.meta, figcaption { color: #9fb2ca; font-size: .84rem; margin: 14px 0 0 }
+figure { position: relative; margin: 0; min-width: 0 }
+.app, video { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid #435168 }
+.app { box-shadow: 0 10px 90px #106be52b }
+figcaption span::before { content: ""; display: inline-block; width: 42px; height: 8px; margin-right: 10px; background: linear-gradient(to right,#74ceff 30%,transparent 30% 36%,#e0a1ff 36% 60%,transparent 60% 66%,#6cd5ba 66%) }
+h2 { font-size: clamp(32px, 4vw, 50px) }
+#demo, #start { padding-inline: 9% }
+video { margin-top: 32px; background: #0c1421 }
+ol { padding-left: 24px; margin-top: 36px }
+li { padding-left: 8px; margin-bottom: 22px }
+li::marker, code { color: #87d6ff }
+kbd { border: 1px solid #435168; border-radius: 5px; padding: .1em .34em; color: white }
+strong { color: white }
+footer { padding: 36px 0 50px }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 48px }
+  h1 { font-size: clamp(46px, 9vw, 72px) }
+  #demo, #start { padding-inline: 0 }
+  .intro { max-width: 54ch }
+}
+@media (max-width: 530px) {
+  html { font-size: 16px }
+  nav { font-size: .81rem; gap: 12px }
+  .brand { font-size: 1.18rem; gap: 6px }
+  .brand img { width: 26px; height: 26px }
+  header { padding: 18px 0 }
+  footer { flex-wrap: wrap; gap: 24px }
+  figcaption span::before { display: none }
+  figcaption { font-size: .77rem }
+}
