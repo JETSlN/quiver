@@ -19,7 +19,8 @@ Extract the ZIP and open `quiver.exe`. Paste a direct file link and press **Ente
 Select a download and press **Space** to pause or resume. No installer is required.
 The executables are unsigned, so Windows may show an unknown publisher warning.
 
-See the [benchmark methods and results](docs/RESEARCH.md) for a breakdown of performance.
+Read [how Quiver handles stalled downloads](docs/STALLS.md) or explore the
+[benchmark methods and results](docs/RESEARCH.md).
 
 ![Quiver in dark mode: three downloads running or paused, the selected one showing its segment map and a speed graph where the connection count is tuned from 8 up to 12](docs/screenshots/dark.png)
 
