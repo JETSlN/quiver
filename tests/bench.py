@@ -7,7 +7,7 @@ Split strategies are compared inside the same engine via QV_SPLIT:
   halve  = a free connection halves the largest segment (IDM's documented method)
   prop   = speed-proportional split of the slowest-to-finish segment (ours)
 """
-import hashlib, json, os, random, subprocess, sys, time
+import ast, hashlib, json, os, random, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = os.path.join(ROOT, "build", "quiver-cli.exe")
@@ -27,12 +27,14 @@ def sha(p):
 
 def ensure_data():
     os.makedirs(DATA, exist_ok=True)
-    p = os.path.join(DATA, "mid.bin")
-    if not os.path.exists(p):
-        random.seed(2)
-        with open(p, "wb") as f:
-            f.write(random.randbytes(40 * 1000 * 1000 + 777))
-    return {n: sha(os.path.join(DATA, n)) for n in ("mid.bin", "small.bin")}
+    hashes = {}
+    for name, size in (("mid.bin", 40 * 1000 * 1000 + 777), ("small.bin", 3000)):
+        path = os.path.join(DATA, name)
+        if not os.path.exists(path):
+            with open(path, "wb") as f:
+                f.write(random.Random(2).randbytes(size))
+        hashes[name] = sha(path)
+    return hashes
 
 
 class Server:
@@ -46,7 +48,8 @@ class Server:
     def stats(self):
         time.sleep(1.1)
         try:
-            return eval(open(os.path.join(DATA, "_stats.txt")).read())
+            with open(os.path.join(DATA, "_stats.txt")) as f:
+                return ast.literal_eval(f.read())
         except Exception:
             return {}
 

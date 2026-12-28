@@ -1,0 +1,54 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install verified LLVM-MinGW
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          toolchain=llvm-mingw-20261117-ucrt-x86_64
+          curl --fail --location --retry 3 -o compiler.zip \
+            "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/$toolchain.zip"
+          echo "4d002e330a0f703625aa5ccbc37e96f8f824413e163bfc7336774aabd2c3a412  compiler.zip" | sha256sum --check
+          7z x -bd -bb0 compiler.zip
+          echo "MINGW=$PWD/$toolchain" >> "$GITHUB_ENV"
+      - name: Build desktop app and CLI
+        shell: bash
+        run: bash build.sh
+      - name: Verify transfers and crash recovery
+        run: python tests/bench.py build/scratch --quick
+      - name: Collect licenses
+        shell: bash
+        run: |
+          cp LICENSE build/
+          cp "$MINGW/LICENSE.TXT" build/LLVM-LICENSE.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Quiver-windows-x64
+          path: |
+            build/quiver.exe
+            build/quiver-cli.exe
+            build/LICENSE
+            build/LLVM-LICENSE.txt
+          if-no-files-found: error
+          retention-days: 14
